@@ -485,3 +485,156 @@ button {
     transition-delay: 0ms !important;
   }
 }
+
+
+/* Re-sealing: each panel lifts toward the viewer, folds over the paper,
+   then settles flat into the center instead of sliding back like a drawer. */
+.envelope-flap--top {
+  transform-origin: 50% 0%;
+}
+
+.envelope-flap--bottom {
+  transform-origin: 50% 100%;
+}
+
+.envelope-flap--left {
+  transform-origin: 0% 50%;
+}
+
+.envelope-flap--right {
+  transform-origin: 100% 50%;
+}
+
+.is-closing .envelope-flap {
+  transition: none;
+  animation-duration: 2.65s;
+  animation-timing-function: cubic-bezier(0.2, 0.72, 0.18, 1);
+  animation-fill-mode: both;
+}
+
+.is-closing .envelope-flap--top {
+  animation-name: fold-top-close;
+}
+
+.is-closing .envelope-flap--bottom {
+  animation-name: fold-bottom-close;
+}
+
+.is-closing .envelope-flap--left {
+  animation-name: fold-left-close;
+}
+
+.is-closing .envelope-flap--right {
+  animation-name: fold-right-close;
+}
+
+.is-closing .seal-orbit {
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.76);
+  transition: opacity 400ms ease, transform 650ms ease;
+}
+
+.is-closing .wax-seal {
+  animation: seal-return 760ms cubic-bezier(0.2, 0.78, 0.18, 1) 1.82s both;
+}
+
+.is-closing .envelope-fold-lines {
+  opacity: 1;
+  transition-delay: 2.15s;
+}
+
+@keyframes fold-top-close {
+  0% {
+    transform: translate3d(0, -108%, 0) rotate(-1.2deg);
+  }
+  34% {
+    transform: translate3d(0, -68%, 110px) rotateX(-54deg) rotate(-0.45deg);
+  }
+  70% {
+    transform: translate3d(0, -9%, 62px) rotateX(-20deg);
+  }
+  88% {
+    transform: translate3d(0, 1.2%, 15px) rotateX(5deg);
+  }
+  100% {
+    transform: translate3d(0, 0, 0) rotateX(0);
+  }
+}
+
+@keyframes fold-bottom-close {
+  0% {
+    transform: translate3d(0, 108%, 0) rotate(1.1deg);
+  }
+  34% {
+    transform: translate3d(0, 68%, 110px) rotateX(54deg) rotate(0.45deg);
+  }
+  70% {
+    transform: translate3d(0, 9%, 62px) rotateX(20deg);
+  }
+  88% {
+    transform: translate3d(0, -1.2%, 15px) rotateX(-5deg);
+  }
+  100% {
+    transform: translate3d(0, 0, 0) rotateX(0);
+  }
+}
+
+@keyframes fold-left-close {
+  0% {
+    transform: translate3d(-108%, 0, 0) rotate(-1.2deg);
+  }
+  34% {
+    transform: translate3d(-68%, 0, 110px) rotateY(54deg) rotate(-0.45deg);
+  }
+  70% {
+    transform: translate3d(-9%, 0, 62px) rotateY(20deg);
+  }
+  88% {
+    transform: translate3d(1.2%, 0, 15px) rotateY(-5deg);
+  }
+  100% {
+    transform: translate3d(0, 0, 0) rotateY(0);
+  }
+}
+
+@keyframes fold-right-close {
+  0% {
+    transform: translate3d(108%, 0, 0) rotate(1.2deg);
+  }
+  34% {
+    transform: translate3d(68%, 0, 110px) rotateY(-54deg) rotate(0.45deg);
+  }
+  70% {
+    transform: translate3d(9%, 0, 62px) rotateY(-20deg);
+  }
+  88% {
+    transform: translate3d(-1.2%, 0, 15px) rotateY(5deg);
+  }
+  100% {
+    transform: translate3d(0, 0, 0) rotateY(0);
+  }
+}
+
+@keyframes seal-return {
+  from {
+    opacity: 0;
+    filter: blur(2px);
+    transform: translate(-50%, -50%) scale(0.58) rotate(-20deg);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+    transform: translate(-50%, -50%) scale(1) rotate(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .is-closing .envelope-flap {
+    animation-duration: 0.01ms;
+  }
+
+  .is-closing .wax-seal {
+    animation-duration: 0.01ms;
+    animation-delay: 0ms;
+  }
+}
