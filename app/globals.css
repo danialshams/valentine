@@ -444,6 +444,10 @@ h1 {
   overflow: visible;
 }
 
+.envelope-button.is-open .envelope-back {
+  border-top-color: transparent;
+}
+
 .envelope-button.is-open .letter-paper {
   z-index: 9;
   transform: translate(-50%, 0) translateZ(12px) rotateZ(-0.8deg);
