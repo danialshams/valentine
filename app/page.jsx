@@ -23,9 +23,6 @@ export default function Home() {
         aria-label={isOpen ? "بستن دوباره نامه" : "باز کردن نامه"}
         aria-pressed={isOpen}
       >
-        <span className="ambient-glow ambient-glow--left" aria-hidden="true" />
-        <span className="ambient-glow ambient-glow--right" aria-hidden="true" />
-
         <section className="letter-reveal" aria-hidden={!isOpen}>
           <article className="letter-sheet">
             <span className="letter-eyebrow">A PRIVATE LITTLE NOTE</span>
@@ -38,13 +35,11 @@ export default function Home() {
             <span className="letter-line letter-line--long" />
             <span className="letter-line letter-line--short" />
             <span className="letter-signature">با عشق، همیشه ♥</span>
-            <span className="letter-corner" aria-hidden="true" />
           </article>
         </section>
 
         <div className="envelope-scene" aria-hidden="true">
           <div className="envelope-shell">
-            <span className="envelope-backing" />
             <EnvelopeFlap position="left" />
             <EnvelopeFlap position="right" />
             <EnvelopeFlap position="bottom" />
@@ -55,12 +50,10 @@ export default function Home() {
               <path className="fold-highlight" d="M0 0 L500 320 L1000 0 M0 640 L500 320 L1000 640" />
             </svg>
 
-            <span className="seal-orbit">
-              <span className="orbit-spark orbit-spark--one" />
-              <span className="orbit-spark orbit-spark--two" />
-            </span>
+            <span className="seal-orbit" />
             <span className="wax-seal">
-              <span className="wax-seal__rim" />
+              <span className="wax-seal__face" />
+              <span className="wax-seal__inner-ring" />
               <span className="wax-seal__heart">♥</span>
               <span className="wax-seal__shine" />
             </span>
