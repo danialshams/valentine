@@ -252,11 +252,6 @@ button {
     --split-point: 51.5%;
   }
 
-  .envelope-slice img {
-    object-fit: contain;
-    object-position: center center;
-  }
-
   .letter-sheet {
     width: min(86vw, 440px);
     height: min(69svh, 570px);
