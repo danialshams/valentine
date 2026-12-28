@@ -54,14 +54,15 @@ export default function Home() {
         >
           <span className="envelope-shadow" aria-hidden="true" />
           <span className="envelope">
-            <span className="envelope-window">
-              <span className="envelope-back" aria-hidden="true" />
+            <span className="envelope-back" aria-hidden="true" />
 
+            <span className="letter-clip">
               <span className="letter-paper">
                 <span className="paper-crease paper-crease-one" aria-hidden="true" />
                 <span className="paper-crease paper-crease-two" aria-hidden="true" />
                 <span className="paper-diagonal-fold" aria-hidden="true" />
-                <span className="paper-corner-fold" aria-hidden="true" />
+                <span className="paper-corner-fold paper-corner-fold-top" aria-hidden="true" />
+                <span className="paper-corner-fold paper-corner-fold-bottom" aria-hidden="true" />
                 <span className="paper-content">
                   <span className="paper-overline">A NOTE FOR YOU</span>
                   <span className="paper-heading">برای تو</span>
@@ -71,12 +72,11 @@ export default function Home() {
                   <span className="paper-signature">with love</span>
                 </span>
               </span>
-
-              <span className="envelope-side envelope-side-left" aria-hidden="true" />
-              <span className="envelope-side envelope-side-right" aria-hidden="true" />
-              <span className="envelope-bottom" aria-hidden="true" />
-              <span className="envelope-inner-edge" aria-hidden="true" />
             </span>
+
+            <span className="envelope-side envelope-side-left" aria-hidden="true" />
+            <span className="envelope-side envelope-side-right" aria-hidden="true" />
+            <span className="envelope-bottom" aria-hidden="true" />
 
             <span className="envelope-flap" aria-hidden="true">
               <span className="flap-front" />
