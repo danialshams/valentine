@@ -446,7 +446,7 @@ h1 {
 
 .envelope-button.is-open .letter-paper {
   z-index: 9;
-  transform: translate(-50%, 0) rotateZ(-0.8deg);
+  transform: translate(-50%, 0) translateZ(12px) rotateZ(-0.8deg);
   box-shadow:
     0 5px 8px rgba(60, 16, 23, 0.11),
     0 24px 42px rgba(62, 15, 25, 0.2),
@@ -522,7 +522,7 @@ h1 {
   }
 
   .envelope-button.is-open .letter-paper {
-    transform: translate(-50%, 0) rotateZ(-0.8deg);
+    transform: translate(-50%, 0) translateZ(12px) rotateZ(-0.8deg);
   }
 
   .paper-content {
