@@ -14,10 +14,6 @@ const floatingHearts = [
 export default function Home() {
   const [isOpen, setIsOpen] = useState(false);
 
-  function toggleEnvelope() {
-    setIsOpen((current) => !current);
-  }
-
   return (
     <main className="page-shell">
       <div className="ambient-glow ambient-glow-left" aria-hidden="true" />
@@ -52,41 +48,51 @@ export default function Home() {
         <button
           className={"envelope-button" + (isOpen ? " is-open" : "")}
           type="button"
-          onClick={toggleEnvelope}
+          onClick={() => setIsOpen((current) => !current)}
           aria-label={isOpen ? "بستن پاکت نامه" : "باز کردن پاکت نامه"}
           aria-pressed={isOpen}
         >
           <span className="envelope-shadow" aria-hidden="true" />
           <span className="envelope">
             <span className="envelope-window">
-              <span className="envelope-back" />
+              <span className="envelope-back" aria-hidden="true" />
 
               <span className="letter-paper">
-                <span className="paper-heart" aria-hidden="true">♥</span>
-                <span className="paper-heading">برای تو</span>
-                <span className="paper-rule paper-rule-one" />
-                <span className="paper-rule paper-rule-two" />
-                <span className="paper-rule paper-rule-three" />
-                <span className="paper-small-heart" aria-hidden="true">♡</span>
+                <span className="paper-crease paper-crease-one" aria-hidden="true" />
+                <span className="paper-crease paper-crease-two" aria-hidden="true" />
+                <span className="paper-diagonal-fold" aria-hidden="true" />
+                <span className="paper-corner-fold" aria-hidden="true" />
+                <span className="paper-content">
+                  <span className="paper-overline">A NOTE FOR YOU</span>
+                  <span className="paper-heading">برای تو</span>
+                  <span className="paper-rule paper-rule-one" />
+                  <span className="paper-rule paper-rule-two" />
+                  <span className="paper-rule paper-rule-three" />
+                  <span className="paper-signature">with love</span>
+                </span>
               </span>
 
-              <span className="envelope-side envelope-side-left" />
-              <span className="envelope-side envelope-side-right" />
-              <span className="envelope-bottom" />
+              <span className="envelope-side envelope-side-left" aria-hidden="true" />
+              <span className="envelope-side envelope-side-right" aria-hidden="true" />
+              <span className="envelope-bottom" aria-hidden="true" />
+              <span className="envelope-inner-edge" aria-hidden="true" />
             </span>
 
-            <span className="envelope-flap">
+            <span className="envelope-flap" aria-hidden="true">
               <span className="flap-front" />
               <span className="flap-back" />
             </span>
-            <span className="envelope-seal" aria-hidden="true">♥</span>
           </span>
         </button>
 
         <p className="interaction-hint" aria-live="polite">
-          {isOpen ? "نامه رو دیدی؟ برای بستن دوباره کلیک کن" : "برای باز کردن نامه، روی پاکت بزن"}
+          {isOpen
+            ? "نامه رو دیدی؟ برای بستن دوباره روی پاکت بزن"
+            : "برای باز کردن نامه، روی پاکت بزن"}
         </p>
-        <span className="bottom-note">MADE WITH A LITTLE LOVE <span aria-hidden="true">♥</span></span>
+        <span className="bottom-note">
+          MADE WITH A LITTLE LOVE <span aria-hidden="true">♥</span>
+        </span>
       </section>
     </main>
   );
