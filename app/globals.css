@@ -96,6 +96,13 @@ h1 {
   letter-spacing: -0.055em;
 }
 
+.eyebrow,
+h1,
+.intro-copy {
+  position: relative;
+  top: -32px;
+}
+
 .intro-copy {
   margin: 12px 0 0;
   color: var(--muted);
