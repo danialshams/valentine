@@ -107,7 +107,7 @@ h1 {
   position: relative;
   display: block;
   width: min(94vw, 480px);
-  height: 520px;
+  height: 420px;
   margin: 12px 0 0;
   padding: 0;
   border: 0;
@@ -140,9 +140,9 @@ h1 {
 .envelope {
   position: absolute;
   left: 50%;
-  bottom: 34px;
+  bottom: 26px;
   display: block;
-  width: min(100%, 390px);
+  width: min(100%, 360px);
   aspect-ratio: 1.52 / 1;
   transform: translateX(-50%) translateY(7px);
   transform-style: preserve-3d;
@@ -184,7 +184,7 @@ h1 {
   bottom: 8px;
   display: block;
   width: 78%;
-  height: 304px;
+  height: 278px;
   overflow: hidden;
   border: 1px solid #e8dfd8;
   border-radius: 2px 4px 3px 2px;
@@ -508,17 +508,17 @@ h1 {
 
   .envelope-button {
     width: min(96vw, 440px);
-    height: 480px;
+    height: 390px;
     margin-top: 8px;
   }
 
   .envelope {
-    width: min(100%, 360px);
-    bottom: 30px;
+    width: min(100%, 340px);
+    bottom: 22px;
   }
 
   .letter-paper {
-    height: 280px;
+    height: 238px;
   }
 
   .envelope-button.is-open .letter-paper {
@@ -536,11 +536,11 @@ h1 {
 
 @media (max-width: 360px) {
   .envelope-button {
-    height: 430px;
+    height: 360px;
   }
 
   .envelope {
-    width: min(100%, 330px);
+    width: min(100%, 310px);
   }
 
   .letter-paper {
