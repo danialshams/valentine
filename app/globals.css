@@ -189,7 +189,7 @@ h1 {
   border: 1px solid #e8dfd8;
   border-radius: 2px 4px 3px 2px;
   background:
-    linear-gradient(105deg, rgba(255, 255, 255, 0.99) 0%, #fffefa 42%, #f5f0e9 100%);
+    linear-gradient(105deg, #ffffff 0%, #fffefa 42%, #f5f0e9 100%);
   box-shadow:
     0 3px 5px rgba(60, 16, 23, 0.1),
     0 15px 32px rgba(62, 15, 25, 0.17),
@@ -556,5 +556,21 @@ h1 {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+}
+
+
+@media (max-height: 760px) {
+  .envelope-button {
+    height: 350px;
+  }
+
+  .envelope {
+    width: min(100%, 315px);
+    bottom: 22px;
+  }
+
+  .letter-paper {
+    height: 250px;
   }
 }
