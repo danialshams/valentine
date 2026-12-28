@@ -2,52 +2,30 @@
 
 import { useState } from "react";
 
-function EnvelopeFlap({ position, onAnimationEnd }) {
+function EnvelopeFlap({ position }) {
   return (
-    <span
-      className={"envelope-flap envelope-flap--" + position}
-      aria-hidden="true"
-      onAnimationEnd={position === "top" ? onAnimationEnd : undefined}
-    />
+    <>
+      <span
+        className={"envelope-flap-shadow envelope-flap-shadow--" + position}
+        aria-hidden="true"
+      />
+      <span
+        className={"envelope-flap envelope-flap--" + position}
+        aria-hidden="true"
+      />
+    </>
   );
 }
 
 export default function Home() {
   const [isOpen, setIsOpen] = useState(false);
-  const [isClosing, setIsClosing] = useState(false);
-
-  function handleEnvelopeClick() {
-    if (isClosing) return;
-
-    if (isOpen) {
-      setIsClosing(true);
-      return;
-    }
-
-    setIsOpen(true);
-  }
-
-  function handleCloseAnimationEnd(event) {
-    if (
-      event.target === event.currentTarget &&
-      event.animationName === "fold-top-close"
-    ) {
-      setIsOpen(false);
-      setIsClosing(false);
-    }
-  }
-
-  const stageClass =
-    "valentine-stage" +
-    (isOpen ? " is-open" : "") +
-    (isClosing ? " is-closing" : "");
 
   return (
-    <main className={stageClass}>
+    <main className={"valentine-stage" + (isOpen ? " is-open" : "")}>
       <button
         className="envelope-trigger"
         type="button"
-        onClick={handleEnvelopeClick}
+        onClick={() => setIsOpen((open) => !open)}
         aria-label={isOpen ? "بستن دوباره نامه" : "باز کردن نامه"}
         aria-pressed={isOpen}
       >
@@ -71,10 +49,7 @@ export default function Home() {
             <EnvelopeFlap position="left" />
             <EnvelopeFlap position="right" />
             <EnvelopeFlap position="bottom" />
-            <EnvelopeFlap
-              position="top"
-              onAnimationEnd={handleCloseAnimationEnd}
-            />
+            <EnvelopeFlap position="top" />
 
             <svg className="envelope-fold-lines" viewBox="0 0 1000 640" preserveAspectRatio="none">
               <path d="M0 0 L500 320 L0 640 M1000 0 L500 320 L1000 640" />
