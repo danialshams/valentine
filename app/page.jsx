@@ -2,24 +2,52 @@
 
 import { useState } from "react";
 
-function EnvelopeFlap({ position }) {
+function EnvelopeFlap({ position, onAnimationEnd }) {
   return (
     <span
       className={"envelope-flap envelope-flap--" + position}
       aria-hidden="true"
+      onAnimationEnd={position === "top" ? onAnimationEnd : undefined}
     />
   );
 }
 
 export default function Home() {
   const [isOpen, setIsOpen] = useState(false);
+  const [isClosing, setIsClosing] = useState(false);
+
+  function handleEnvelopeClick() {
+    if (isClosing) return;
+
+    if (isOpen) {
+      setIsClosing(true);
+      return;
+    }
+
+    setIsOpen(true);
+  }
+
+  function handleCloseAnimationEnd(event) {
+    if (
+      event.target === event.currentTarget &&
+      event.animationName === "fold-top-close"
+    ) {
+      setIsOpen(false);
+      setIsClosing(false);
+    }
+  }
+
+  const stageClass =
+    "valentine-stage" +
+    (isOpen ? " is-open" : "") +
+    (isClosing ? " is-closing" : "");
 
   return (
-    <main className={"valentine-stage" + (isOpen ? " is-open" : "")}>
+    <main className={stageClass}>
       <button
         className="envelope-trigger"
         type="button"
-        onClick={() => setIsOpen((open) => !open)}
+        onClick={handleEnvelopeClick}
         aria-label={isOpen ? "بستن دوباره نامه" : "باز کردن نامه"}
         aria-pressed={isOpen}
       >
@@ -43,7 +71,10 @@ export default function Home() {
             <EnvelopeFlap position="left" />
             <EnvelopeFlap position="right" />
             <EnvelopeFlap position="bottom" />
-            <EnvelopeFlap position="top" />
+            <EnvelopeFlap
+              position="top"
+              onAnimationEnd={handleCloseAnimationEnd}
+            />
 
             <svg className="envelope-fold-lines" viewBox="0 0 1000 640" preserveAspectRatio="none">
               <path d="M0 0 L500 320 L0 640 M1000 0 L500 320 L1000 640" />
