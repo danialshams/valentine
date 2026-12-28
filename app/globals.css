@@ -172,9 +172,14 @@ h1 {
 
 .letter-clip {
   position: absolute;
+  z-index: 2;
   inset: 0;
-  overflow: hidden;
+  overflow: visible;
+  clip-path: inset(0 0 0 0);
   pointer-events: none;
+  transition:
+    clip-path 2200ms cubic-bezier(0.18, 0.74, 0.2, 1) 2100ms,
+    z-index 0ms linear 0ms;
 }
 
 .letter-paper {
@@ -194,12 +199,11 @@ h1 {
     0 3px 5px rgba(60, 16, 23, 0.1),
     0 15px 32px rgba(62, 15, 25, 0.17),
     inset 0 0 0 1px rgba(255, 255, 255, 0.9);
-  transform: translate(-50%, 320px) rotateZ(-0.8deg);
+  transform: translate(-50%, 210px) rotateZ(-0.8deg);
   transform-origin: 50% 50%;
   transition:
-    transform 1250ms cubic-bezier(0.16, 0.78, 0.2, 1) 0ms,
-    box-shadow 900ms ease,
-    z-index 0ms linear 0ms;
+    transform 2000ms cubic-bezier(0.18, 0.74, 0.2, 1) 0ms,
+    box-shadow 900ms ease 0ms;
 }
 
 .letter-paper::before {
@@ -402,7 +406,7 @@ h1 {
   transform: rotateX(0deg);
   transform-origin: 50% 0;
   transform-style: preserve-3d;
-  transition: transform 1150ms cubic-bezier(0.22, 0.72, 0.18, 1);
+  transition: transform 1150ms cubic-bezier(0.22, 0.72, 0.18, 1) 1750ms;
   pointer-events: none;
 }
 
@@ -426,7 +430,7 @@ h1 {
   background:
     linear-gradient(180deg, rgba(255, 218, 210, 0.1), transparent 48%),
     linear-gradient(160deg, #781022 0%, #a50e29 58%, #650b1c 100%);
-  transform: rotateY(180deg);
+  transform: rotateX(180deg);
   backface-visibility: hidden;
 }
 
@@ -441,7 +445,9 @@ h1 {
 }
 
 .envelope-button.is-open .letter-clip {
-  overflow: visible;
+  z-index: 9;
+  clip-path: inset(-340px 0 0 0);
+  transition-delay: 350ms, 2800ms;
 }
 
 .envelope-button.is-open .envelope-back {
@@ -449,18 +455,18 @@ h1 {
 }
 
 .envelope-button.is-open .letter-paper {
-  z-index: 9;
-  transform: translate(-50%, 0) translateZ(12px) rotateZ(-0.8deg);
+  transform: translate(-50%, -110px) rotateZ(-0.8deg);
   box-shadow:
-    0 5px 8px rgba(60, 16, 23, 0.11),
-    0 24px 42px rgba(62, 15, 25, 0.2),
+    0 7px 12px rgba(60, 16, 23, 0.12),
+    0 26px 48px rgba(62, 15, 25, 0.23),
     inset 0 0 0 1px rgba(255, 255, 255, 0.9);
-  transition-delay: 380ms, 0ms, 0ms;
+  transition-delay: 700ms, 350ms;
 }
 
 .envelope-button.is-open .envelope-flap {
   z-index: 1;
   transform: rotateX(-178deg);
+  transition-delay: 0ms;
 }
 
 .interaction-hint {
@@ -513,7 +519,7 @@ h1 {
 
   .envelope-button {
     width: min(96vw, 440px);
-    height: 390px;
+    height: 510px;
     margin-top: 8px;
   }
 
@@ -524,10 +530,6 @@ h1 {
 
   .letter-paper {
     height: 238px;
-  }
-
-  .envelope-button.is-open .letter-paper {
-    transform: translate(-50%, 0) translateZ(12px) rotateZ(-0.8deg);
   }
 
   .paper-content {
@@ -541,7 +543,7 @@ h1 {
 
 @media (max-width: 360px) {
   .envelope-button {
-    height: 360px;
+    height: 480px;
   }
 
   .envelope {
@@ -567,7 +569,7 @@ h1 {
 
 @media (max-height: 760px) {
   .envelope-button {
-    height: 350px;
+    height: 470px;
   }
 
   .envelope {
