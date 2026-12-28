@@ -2,21 +2,15 @@
 
 import { useState } from "react";
 
-function EnvelopeArtwork({ position }) {
+function EnvelopeSlice({ position }) {
   return (
     <span className={"envelope-slice envelope-slice-" + position} aria-hidden="true">
-      <picture className="envelope-picture">
-        <source
-          media="(max-width: 700px)"
-          srcSet="/images/envelope-sealed-portrait.webp"
-        />
-        <img
-          src="/images/envelope-sealed-wide.webp"
-          alt=""
-          draggable="false"
-          fetchPriority="high"
-        />
-      </picture>
+      <img
+        src="/images/envelope-photo.webp"
+        alt=""
+        draggable="false"
+        fetchPriority="high"
+      />
     </span>
   );
 }
@@ -48,8 +42,8 @@ export default function Home() {
         aria-label={isOpen ? "بستن دوباره پاکت" : "باز کردن پاکت نامه"}
         aria-pressed={isOpen}
       >
-        <EnvelopeArtwork position="top" />
-        <EnvelopeArtwork position="bottom" />
+        <EnvelopeSlice position="top" />
+        <EnvelopeSlice position="bottom" />
       </button>
     </main>
   );
