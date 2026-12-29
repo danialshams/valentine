@@ -1,9 +1,7 @@
 "use client";
 
 import { useState } from "react";
-
-const characterImage =
-  "https://assets-v2.lottiefiles.com/a/94370e14-cac5-11ee-bb5b-f3790b5c5e61/Ql3SAggrJj.png";
+import { Lottie } from "lottie-react";
 
 export default function Home() {
   const [accepted, setAccepted] = useState(false);
@@ -52,12 +50,14 @@ export default function Home() {
           <div className="art-stage">
             <span className="art-halo art-halo--one" aria-hidden="true" />
             <span className="art-halo art-halo--two" aria-hidden="true" />
-            <img
-              className="character-art"
-              src={characterImage}
-              alt="قلب بامزه با عینک آفتابی و عصای سفید"
-              fetchPriority="high"
-            />
+            <div className="love-lottie" role="img" aria-label="Love is blind animated character">
+              <Lottie
+                src="/animations/love-is-blind.json"
+                autoplay
+                loop
+                style={{ width: "100%", height: "100%" }}
+              />
+            </div>
             <span className="art-sparkle art-sparkle--one" aria-hidden="true">✦</span>
             <span className="art-sparkle art-sparkle--two" aria-hidden="true">✧</span>
           </div>

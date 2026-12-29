@@ -16,4 +16,4 @@ npm run build
 npm start
 ```
 
-The previous full-screen envelope experience has been replaced with a fresh invitation screen. The first step includes the selected LottieFiles animation, an affirmative response, and a playful no-button interaction that eventually leaves the decline choice available.
+The first screen plays the original, locally hosted Love is blind Lottie animation from `public/animations/love-is-blind.json`.
