@@ -1,6 +1,6 @@
-# Valentine
+# Valentine Invite
 
-A small interactive Valentine's Day invitation experience built with Next.js.
+A playful Persian, mobile-first invitation experience built with Next.js.
 
 ## Development
 
@@ -16,4 +16,4 @@ npm run build
 npm start
 ```
 
-The first screen is an interactive red envelope. Click or tap it to open the flap and slide the letter upward; tap again to close it.
+The previous full-screen envelope experience has been replaced with a fresh invitation screen. The first step includes the selected LottieFiles animation, an affirmative response, and a playful no-button interaction that eventually leaves the decline choice available.
